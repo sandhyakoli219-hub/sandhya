@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Campus Canteen — Menu & Timings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black: #171310;
+    --black-2: #221b17;
+    --red: #b81f2b;
+    --red-dark: #7d1219;
+    --red-bright: #e0332f;
+    --cream: #f3ead9;
+    --cream-dim: #cfc2a8;
+    --gold: #d9a441;
+    --veg: #3f8f4e;
+    --nonveg: #b81f2b;
+    --card: #211a15;
+    --line: rgba(243,234,217,0.12);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(184,31,43,0.18), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(217,164,65,0.08), transparent 55%),
+      var(--black);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    overflow-x:hidden;
+  }
+
+  /* subtle chalk/noise texture */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.05;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 2px, #fff 3px);
+    mix-blend-mode:overlay;
+  }
+
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+
+  a{color:inherit;}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(23,19,16,0.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:14px; padding-bottom:14px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-logo{width:46px;height:46px;flex-shrink:0;}
+  .brand-text{display:flex;flex-direction:column;line-height:1;}
+  .brand-text .name{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:1.55rem;
+    letter-spacing:0.05em;
+    color:var(--cream);
+  }
+  .brand-text .sub{
+    font-size:0.62rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-top:2px;
+  }
+  .navlinks{display:flex;gap:28px;list-style:none;font-size:0.86rem;letter-spacing:0.03em;font-weight:600;}
+  .navlinks a{
+    text-decoration:none; color:var(--cream-dim);
+    position:relative; padding-bottom:4px;
+    transition:color .2s ease;
+  }
+  .navlinks a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:2px;
+    background:var(--red-bright); transition:width .25s ease;
+  }
+  .navlinks a:hover{color:var(--cream);}
+  .navlinks a:hover::after{width:100%;}
+  .status-pill{
+    display:flex;align-items:center;gap:7px;
+    background:var(--card); border:1px solid var(--line);
+    padding:7px 14px; border-radius:999px; font-size:0.78rem; font-weight:600;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#3f8f4e;box-shadow:0 0 8px #3f8f4e;animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .navburger{display:none;background:none;border:1px solid var(--line);color:var(--cream);width:40px;height:40px;border-radius:8px;font-size:1.1rem;}
+
+  /* ===== HERO ===== */
+  .hero{padding:76px 0 60px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:50px; align-items:center;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.72rem; font-weight:700; letter-spacing:0.24em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:20px;
+  }
+  .eyebrow::before{content:"🔔"; font-size:0.9rem;}
+  h1.headline{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(3rem, 7vw, 5.4rem);
+    line-height:0.95;
+    letter-spacing:0.01em;
+    color:var(--cream);
+  }
+  h1.headline .accent{color:var(--red-bright); display:block;}
+  .hero-desc{
+    margin-top:22px; max-width:480px; font-size:1.05rem; line-height:1.65; color:var(--cream-dim);
+  }
+  .hero-ctas{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Oswald', sans-serif;
+    font-weight:600; letter-spacing:0.04em; text-transform:uppercase; font-size:0.85rem;
+    padding:15px 28px; border-radius:6px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:none;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--red); color:#fff; box-shadow:0 8px 24px -8px rgba(184,31,43,0.7);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 28px -6px rgba(184,31,43,0.85);}
+  .btn-ghost{background:transparent; color:var(--cream); border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold); transform:translateY(-2px);}
+
+  .hero-stats{display:flex; gap:26px; margin-top:40px; flex-wrap:wrap;}
+  .stat b{font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--gold); display:block; line-height:1;}
+  .stat span{font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--cream-dim);}
+
+  /* token card - signature element */
+  .token-card{
+    background:linear-gradient(160deg, var(--card), #191310);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:30px 28px;
+    position:relative;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .token-card::before, .token-card::after{
+    content:""; position:absolute; width:26px; height:26px; background:var(--black);
+    border-radius:50%; top:50%; transform:translateY(-50%);
+  }
+  .token-card::before{left:-13px;}
+  .token-card::after{right:-13px;}
+  .token-top{display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px dashed var(--line); padding-bottom:18px; margin-bottom:18px;}
+  .token-label{font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:6px;}
+  .token-num{font-family:'Bebas Neue',sans-serif; font-size:2.8rem; color:var(--cream); line-height:1;}
+  .token-emoji{font-size:2.6rem;}
+  .token-row{display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:1px solid var(--line); font-size:0.92rem;}
+  .token-row:last-child{border-bottom:none;}
+  .token-row .item{display:flex; align-items:center; gap:10px; color:var(--cream-dim);}
+  .token-row .price{font-family:'Oswald',sans-serif; font-weight:600; color:var(--cream);}
+  .token-foot{margin-top:16px; text-align:center; font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--cream-dim); opacity:0.7;}
+
+  /* ===== TIMING STRIP ===== */
+  .timing-strip{
+    background:var(--red);
+    background-image:linear-gradient(100deg, var(--red-dark), var(--red) 40%, var(--red-bright) 100%);
+    padding:16px 0;
+    overflow:hidden;
+    border-top:1px solid rgba(0,0,0,0.2);
+    border-bottom:1px solid rgba(0,0,0,0.2);
+  }
+  .marquee{display:flex; gap:60px; white-space:nowrap; animation:scroll 22s linear infinite; width:max-content;}
+  .marquee span{font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:0.05em; font-size:0.95rem; color:#fff; display:flex; align-items:center; gap:10px;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ===== SECTION HEADERS ===== */
+  section{padding:80px 0;}
+  .sec-head{text-align:center; max-width:640px; margin:0 auto 50px;}
+  .sec-eyebrow{font-size:0.72rem; font-weight:700; letter-spacing:0.24em; text-transform:uppercase; color:var(--red-bright); margin-bottom:14px;}
+  .sec-title{font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,4vw,3.2rem); color:var(--cream); letter-spacing:0.01em;}
+  .sec-desc{margin-top:14px; color:var(--cream-dim); font-size:1rem; line-height:1.6;}
+
+  /* ===== HOURS CARDS ===== */
+  .hours-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .hour-card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px 24px;
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .hour-card:hover{transform:translateY(-6px); border-color:var(--red-bright);}
+  .hour-icon{font-size:2rem; margin-bottom:14px;}
+  .hour-card h3{font-family:'Oswald',sans-serif; font-size:1.15rem; color:var(--cream); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.02em;}
+  .hour-card .time{font-family:'Bebas Neue',sans-serif; font-size:1.7rem; color:var(--gold); margin-bottom:8px;}
+  .hour-card p{color:var(--cream-dim); font-size:0.88rem; line-height:1.5;}
+
+  /* ===== MENU TABS ===== */
+  .tabs{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:46px;}
+  .tab-btn{
+    font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:0.03em; text-transform:uppercase;
+    font-size:0.82rem; padding:11px 22px; border-radius:999px; border:1px solid var(--line);
+    background:transparent; color:var(--cream-dim); cursor:pointer; transition:all .2s ease;
+  }
+  .tab-btn.active, .tab-btn:hover{background:var(--red); border-color:var(--red); color:#fff;}
+
+  .menu-panel{display:none;}
+  .menu-panel.active{display:block; animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  .menu-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+  .menu-item{
+    display:flex; align-items:center; gap:16px;
+    background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px;
+    transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    position:relative;
+  }
+  .menu-item:hover{transform:translateY(-4px); border-color:var(--gold); background:#251d17;}
+  .menu-emoji{
+    font-size:1.9rem; width:52px; height:52px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(184,31,43,0.14); border-radius:12px;
+  }
+  .menu-info{flex:1; min-width:0;}
+  .menu-info .top-row{display:flex; align-items:center; gap:8px; justify-content:space-between;}
+  .menu-info h4{font-family:'Oswald',sans-serif; font-size:1rem; color:var(--cream); font-weight:500;}
+  .menu-info .price{font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:var(--gold); white-space:nowrap;}
+  .menu-info p{font-size:0.8rem; color:var(--cream-dim); margin-top:3px; line-height:1.4;}
+  .veg-dot{width:14px; height:14px; border:2px solid var(--veg); border-radius:3px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .veg-dot::after{content:""; width:6px; height:6px; border-radius:50%; background:var(--veg);}
+  .veg-dot.nonveg{border-color:var(--nonveg);}
+  .veg-dot.nonveg::after{background:var(--nonveg);}
+  .badge{
+    position:absolute; top:-9px; right:14px; background:var(--red-bright); color:#fff;
+    font-size:0.62rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    padding:3px 9px; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,0.4);
+  }
+
+  /* ===== SPECIAL STRIP ===== */
+  .special{
+    background:linear-gradient(135deg, var(--red-dark), var(--black-2) 60%);
+    border:1px solid var(--line); border-radius:20px;
+    padding:44px 40px; display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap;
+  }
+  .special-left{display:flex; align-items:center; gap:20px;}
+  .special-emoji{font-size:3.4rem;}
+  .special h3{font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--cream); letter-spacing:0.01em;}
+  .special p{color:var(--cream-dim); margin-top:6px; max-width:420px;}
+  .special .price-tag{
+    font-family:'Bebas Neue',sans-serif; font-size:2.6rem; color:var(--gold);
+    background:var(--card); border:1px solid var(--line); padding:14px 28px; border-radius:12px;
+  }
+
+  /* ===== ABOUT / LOCATION ===== */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  .about-list{list-style:none; margin-top:22px; display:flex; flex-direction:column; gap:14px;}
+  .about-list li{display:flex; gap:12px; color:var(--cream-dim); font-size:0.95rem; line-height:1.5;}
+  .about-list li .ic{font-size:1.2rem;}
+  .map-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:34px; text-align:center;
+  }
+  .map-card .pin{font-size:2.6rem; margin-bottom:12px;}
+  .map-card h4{font-family:'Oswald',sans-serif; color:var(--cream); font-size:1.1rem; margin-bottom:8px; text-transform:uppercase;}
+  .map-card p{color:var(--cream-dim); font-size:0.9rem; margin-bottom:4px;}
+
+  /* ===== FOOTER ===== */
+  footer{border-top:1px solid var(--line); padding:44px 0 30px;}
+  .foot-grid{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  .foot-brand{display:flex; align-items:center; gap:10px;}
+  .foot-brand .brand-logo{width:34px; height:34px;}
+  .foot-brand span{font-family:'Bebas Neue',sans-serif; font-size:1.2rem; color:var(--cream);}
+  .foot-links{display:flex; gap:22px; font-size:0.85rem; color:var(--cream-dim); list-style:none;}
+  .foot-links a{text-decoration:none; transition:color .2s;}
+  .foot-links a:hover{color:var(--red-bright);}
+  .foot-note{text-align:center; margin-top:26px; font-size:0.78rem; color:var(--cream-dim); opacity:0.7;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 860px){
+    .navlinks{display:none;}
+    .navburger{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hours-grid{grid-template-columns:1fr;}
+    .menu-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .special{flex-direction:column; text-align:center;}
+    .special-left{flex-direction:column;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#b81f2b" stroke="#d9a441" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#f3ead9" stroke-width="1.5" opacity="0.5"/>
+        <text x="50" y="46" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="30" fill="#f3ead9">CC</text>
+        <text x="50" y="66" text-anchor="middle" font-family="'Oswald', sans-serif" font-size="8" letter-spacing="1.5" fill="#d9a441">CANTEEN</text>
+      </svg>
+      <div class="brand-text">
+        <span class="name">The Campus Canteen</span>
+        <span class="sub">Est. on campus, made fresh daily</span>
+      </div>
+    </div>
+    <ul class="navlinks">
+      <li><a href="#hours">Timings</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#special">Today's Special</a></li>
+      <li><a href="#location">Location</a></li>
+    </ul>
+    <div class="status-pill"><span class="dot"></span> <span id="statusText">Open Now</span></div>
+    <button class="navburger" aria-label="menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Token Counter · No. 1 Canteen Line</div>
+      <h1 class="headline">Good Food.<span class="accent">Fair Price. Fast Line.</span></h1>
+      <p class="hero-desc">Hot chai, crisp snacks and full meals — served fresh between lectures. Grab a token, check today's special, and skip the guesswork on price.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">🍽️ View Full Menu</a>
+        <a href="#hours" class="btn btn-ghost">⏰ Check Timings</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>7 AM</b><span>Opens Daily</span></div>
+        <div class="stat"><b>₹15</b><span>Starting Price</span></div>
+        <div class="stat"><b>40+</b><span>Menu Items</span></div>
+      </div>
+    </div>
+
+    <div class="token-card">
+      <div class="token-top">
+        <div>
+          <div class="token-label">Order Token</div>
+          <div class="token-num">#128</div>
+        </div>
+        <div class="token-emoji">🧾</div>
+      </div>
+      <div class="token-row"><span class="item">🍛 Veg Thali</span><span class="price">₹60</span></div>
+      <div class="token-row"><span class="item">☕ Filter Coffee</span><span class="price">₹15</span></div>
+      <div class="token-row"><span class="item">🥪 Veg Sandwich</span><span class="price">₹35</span></div>
+      <div class="token-foot">Collect at counter · Present token to cashier</div>
+    </div>
+  </div>
+</section>
+
+<div class="timing-strip">
+  <div class="marquee" id="marquee">
+    <span>⏰ OPEN DAILY 7:00 AM – 8:00 PM</span>
+    <span>🍵 BREAKFAST 7:00 – 10:30 AM</span>
+    <span>🍱 LUNCH 12:00 – 3:00 PM</span>
+    <span>🍟 SNACKS 4:00 – 7:00 PM</span>
+    <span>📍 GROUND FLOOR, MAIN BLOCK</span>
+    <span>⏰ OPEN DAILY 7:00 AM – 8:00 PM</span>
+    <span>🍵 BREAKFAST 7:00 – 10:30 AM</span>
+    <span>🍱 LUNCH 12:00 – 3:00 PM</span>
+    <span>🍟 SNACKS 4:00 – 7:00 PM</span>
+    <span>📍 GROUND FLOOR, MAIN BLOCK</span>
+  </div>
+</div>
+
+<section id="hours">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Counter Hours</div>
+      <h2 class="sec-title">When We're Serving</h2>
+      <p class="sec-desc">Four slots a day, timed around your class schedule. Kitchen closes 20 minutes before the counter.</p>
+    </div>
+    <div class="hours-grid">
+      <div class="hour-card">
+        <div class="hour-icon">🍵</div>
+        <h3>Breakfast</h3>
+        <div class="time">7:00 – 10:30 AM</div>
+        <p>Idli, dosa, poha, tea & filter coffee to start the day.</p>
+      </div>
+      <div class="hour-card">
+        <div class="hour-icon">🍱</div>
+        <h3>Lunch</h3>
+        <div class="time">12:00 – 3:00 PM</div>
+        <p>Full thalis, rice bowls, rolls and the daily special.</p>
+      </div>
+      <div class="hour-card">
+        <div class="hour-icon">🍟</div>
+        <h3>Evening Snacks</h3>
+        <div class="time">4:00 – 7:00 PM</div>
+        <p>Samosa, vada pav, Maggi and quick bites between classes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">The Menu</div>
+      <h2 class="sec-title">Pick Your Plate</h2>
+      <p class="sec-desc">All prices in ₹. Green square = veg, red square = non-veg.</p>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="breakfast">🍵 Breakfast</button>
+      <button class="tab-btn" data-tab="lunch">🍱 Lunch</button>
+      <button class="tab-btn" data-tab="snacks">🍟 Snacks</button>
+      <button class="tab-btn" data-tab="beverages">🥤 Beverages</button>
+    </div>
+
+    <div class="menu-panel active" data-panel="breakfast">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-emoji">🥞</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Plain Dosa</h4><span class="price">₹30</span></div><p>Crisp rice crepe, served with sambar & chutney.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍚</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Idli (2 pcs)</h4><span class="price">₹25</span></div><p>Steamed rice cakes with coconut chutney.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍲</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Poha</h4><span class="price">₹20</span></div><p>Flattened rice tempered with peanuts & curry leaves.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🧇</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Uttapam</h4><span class="price">₹35</span></div><p>Thick savoury pancake topped with onion & tomato.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍞</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Bread Omelette</h4><span class="price">₹30</span></div><p>Buttered toast with a spiced double-egg omelette.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🫓</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Aloo Paratha</h4><span class="price">₹35</span></div><p>Stuffed flatbread served with curd & pickle.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="lunch">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <span class="badge">Best Seller</span>
+          <div class="menu-emoji">🍛</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Veg Thali</h4><span class="price">₹60</span></div><p>Rice, 2 sabzi, dal, roti, salad & papad.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍗</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot nonveg"></span> Chicken Thali</h4><span class="price">₹90</span></div><p>Rice, chicken curry, dal, roti & salad.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍚</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Veg Fried Rice</h4><span class="price">₹50</span></div><p>Wok-tossed rice with seasonal vegetables.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍜</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Veg Noodles</h4><span class="price">₹50</span></div><p>Indo-chinese style hakka noodles.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🌯</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot nonveg"></span> Egg Roll</h4><span class="price">₹40</span></div><p>Paratha-wrapped egg roll with onion & sauce.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍲</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Rajma Rice</h4><span class="price">₹45</span></div><p>Kidney bean curry over steamed rice.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="snacks">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-emoji">🥟</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Samosa (2 pcs)</h4><span class="price">₹20</span></div><p>Crisp pastry with spiced potato filling.</p></div>
+        </div>
+        <div class="menu-item">
+          <span class="badge">Popular</span>
+          <div class="menu-emoji">🍔</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Vada Pav</h4><span class="price">₹20</span></div><p>Spiced potato fritter in a soft bun, with chutney.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍜</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Masala Maggi</h4><span class="price">₹30</span></div><p>Classic instant noodles, extra masala.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🥪</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Veg Grilled Sandwich</h4><span class="price">₹35</span></div><p>Toasted sandwich with mixed vegetables & cheese.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍿</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Bhel Puri</h4><span class="price">₹25</span></div><p>Puffed rice tossed with tangy chutneys & sev.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍕</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Mini Pizza Slice</h4><span class="price">₹40</span></div><p>Bakery-style base with veggies & cheese.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-panel" data-panel="beverages">
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-emoji">☕</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Filter Coffee</h4><span class="price">₹15</span></div><p>Fresh brewed, served hot.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍵</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Masala Chai</h4><span class="price">₹12</span></div><p>Spiced milk tea, canteen classic.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🥤</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Cold Coffee</h4><span class="price">₹35</span></div><p>Chilled & frothy, topped with ice cream.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🍋</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Fresh Lime Soda</h4><span class="price">₹25</span></div><p>Sweet or salted, made to order.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🥛</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Lassi</h4><span class="price">₹30</span></div><p>Thick curd-based sweet lassi.</p></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-emoji">🧃</div>
+          <div class="menu-info"><div class="top-row"><h4><span class="veg-dot"></span> Packaged Juice</h4><span class="price">₹20</span></div><p>Assorted flavours, chilled.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="special">
+  <div class="wrap">
+    <div class="special">
+      <div class="special-left">
+        <div class="special-emoji">⭐</div>
+        <div>
+          <h3>Today's Special — Chole Bhature</h3>
+          <p>Freshly fried bhature with spiced chickpea curry. Limited counter, served 12:00 – 2:30 PM only.</p>
+        </div>
+      </div>
+      <div class="price-tag">₹55</div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap about-grid">
+    <div>
+      <div class="sec-eyebrow" style="text-align:left;">Find Us</div>
+      <h2 class="sec-title" style="text-align:left;">Right Between Your Classes</h2>
+      <ul class="about-list">
+        <li><span class="ic">📍</span> Ground Floor, Main Academic Block, College Campus</li>
+        <li><span class="ic">🪑</span> Seating for 80, plus a quick takeaway counter</li>
+        <li><span class="ic">💳</span> Cash, UPI & campus meal card accepted</li>
+        <li><span class="ic">📞</span> Counter enquiries: +91 98765 43210</li>
+      </ul>
+    </div>
+    <div class="map-card">
+      <div class="pin">📍</div>
+      <h4>Main Block Canteen</h4>
+      <p>Ground Floor, Academic Block A</p>
+      <p>College Road, Belagavi, Karnataka</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <svg class="brand-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="48" fill="#b81f2b" stroke="#d9a441" stroke-width="2.5"/>
+          <text x="50" y="46" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="30" fill="#f3ead9">CC</text>
+          <text x="50" y="66" text-anchor="middle" font-family="'Oswald', sans-serif" font-size="8" letter-spacing="1.5" fill="#d9a441">CANTEEN</text>
+        </svg>
+        <span>The Campus Canteen</span>
+      </div>
+      <ul class="foot-links">
+        <li><a href="#hours">Timings</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#location">Location</a></li>
+      </ul>
+    </div>
+    <div class="foot-note">© <span id="year"></span> The Campus Canteen · Made fresh, priced fair.</div>
+  </div>
+</footer>
+
+<script>
+  // Tabs
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector('.menu-panel[data-panel="'+tab.dataset.tab+'"]').classList.add('active');
+    });
+  });
+
+  // Open/closed status based on real time (7AM - 8PM)
+  const statusEl = document.getElementById('statusText');
+  const dotEl = document.querySelector('.dot');
+  function updateStatus(){
+    const h = new Date().getHours();
+    const open = h >= 7 && h < 20;
+    statusEl.textContent = open ? 'Open Now' : 'Closed Now';
+    dotEl.style.background = open ? '#3f8f4e' : '#b81f2b';
+    dotEl.style.boxShadow = open ? '0 0 8px #3f8f4e' : '0 0 8px #b81f2b';
+  }
+  updateStatus();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile nav (simple toggle scroll to menu)
+  document.querySelector('.navburger').addEventListener('click', () => {
+    document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+  });
+</script>
+
+</body>
+</html>
